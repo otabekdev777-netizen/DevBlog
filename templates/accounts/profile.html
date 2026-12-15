@@ -1,0 +1,100 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ profile.user.username }} profili — DevBlog{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+
+    <div class="profile-card">
+
+        <div class="profile-cover"></div>
+
+        <div class="profile-main">
+
+            <div class="profile-avatar">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="Profil rasmi">
+                {% else %}
+                    <span>{{ profile.user.username|first|upper }}</span>
+                {% endif %}
+            </div>
+
+            <h1>{{ profile.user.username }}</h1>
+
+            {% if profile.user.first_name or profile.user.last_name %}
+                <p class="profile-fullname">
+                    {{ profile.user.first_name }} {{ profile.user.last_name }}
+                </p>
+            {% endif %}
+
+            <p class="profile-bio">
+                {{ profile.bio|default:"Hozircha ma'lumot kiritilmagan." }}
+            </p>
+
+            <div class="profile-details">
+
+                {% if profile.location %}
+                    <span>📍 {{ profile.location }}</span>
+                {% endif %}
+
+                {% if profile.github_url %}
+                    <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+                {% endif %}
+
+                {% if profile.website %}
+                    <a href="{{ profile.website }}" target="_blank" rel="noopener noreferrer">
+                        Shaxsiy sayt ↗
+                    </a>
+                {% endif %}
+
+                <span>📅 {{ profile.created_at|date:"d.m.Y" }}</span>
+
+            </div>
+
+            {% if is_own_profile %}
+                <div class="profile-actions">
+
+                    <a href="{% url 'edit_profile' %}" class="btn btn-primary">
+                        Profilni tahrirlash
+                    </a>
+
+                    <a href="{% url 'saved_posts' %}" class="btn btn-outline">
+                        🔖 Saqlangan maqolalarim
+                    </a>
+
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="profile-posts">
+
+        {% if is_own_profile %}
+            <h2>Mening maqolalarim</h2>
+        {% else %}
+            <h2>{{ profile.user.username }} maqolalari</h2>
+        {% endif %}
+
+        {% for post in profile.user.posts.all %}
+            <article class="post-card">
+                <h3>
+                    <a href="{% url 'post_detail' post.pk %}">
+                        {{ post.title }}
+                    </a>
+                </h3>
+
+                <p>{{ post.content|truncatewords:25 }}</p>
+                <small>{{ post.created_at|date:"d.m.Y" }}</small>
+            </article>
+        {% empty %}
+            <p>Hozircha maqolalar yo‘q.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+{% endblock %}

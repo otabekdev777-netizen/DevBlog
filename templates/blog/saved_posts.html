@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Saqlangan maqolalar — DevBlog{% endblock %}
+
+{% block content %}
+
+<section class="articles-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">MY COLLECTION</span>
+            <h2>🔖 Saqlangan maqolalar</h2>
+            <p>Keyinroq o‘qish uchun saqlab qo‘ygan maqolalaringiz.</p>
+        </div>
+
+        <span class="article-total">
+            {{ bookmarks.count }} ta maqola
+        </span>
+    </div>
+
+    <div class="posts-grid">
+
+        {% for bookmark in bookmarks %}
+
+            <article class="post-card">
+
+                <div class="post-card-top">
+                    <span class="post-category">SAVED ARTICLE</span>
+                    <span class="post-number">🔖</span>
+                </div>
+
+                <h2>
+                    <a href="{% url 'post_detail' bookmark.post.pk %}">
+                        {{ bookmark.post.title }}
+                    </a>
+                </h2>
+
+                <p class="post-excerpt">
+                    {{ bookmark.post.content|truncatewords:35 }}
+                </p>
+
+                <div class="post-card-footer">
+
+                    <a href="{% url 'public_profile' bookmark.post.author.username %}"
+                       class="author-info">
+
+                        <div class="author-avatar">
+                            {{ bookmark.post.author.username|first|upper }}
+                        </div>
+
+                        <div>
+                            <strong>{{ bookmark.post.author.username }}</strong>
+                            <small>{{ bookmark.post.created_at|date:"d.m.Y" }}</small>
+                        </div>
+
+                    </a>
+
+                    <a href="{% url 'post_detail' bookmark.post.pk %}"
+                       class="read-link">
+                        O‘qish →
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <div class="empty-icon">🔖</div>
+
+                <h3>Hozircha saqlangan maqolalar yo‘q</h3>
+
+                <p>
+                    Sizga yoqqan maqolalarni saqlang.
+                    Ular shu yerda ko‘rinadi.
+                </p>
+
+                <a href="{% url 'home' %}" class="btn btn-primary">
+                    Maqolalarni ko‘rish
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

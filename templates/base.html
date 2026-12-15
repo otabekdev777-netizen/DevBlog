@@ -1,0 +1,72 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}DevBlog — Developers Community{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-container">
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            Dev<span>Blog</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="{% url 'home' %}">Bosh sahifa</a>
+            <a href="{% url 'home' %}#articles">Maqolalar</a>
+        </nav>
+
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="welcome-text">
+                    Salom, {{ user.username }}
+                </a>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline">
+                        Chiqish
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline">
+                    Kirish
+                </a>
+                <a href="{% url 'register' %}" class="btn btn-primary">
+                    Ro‘yxatdan o‘tish
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            Dev<span>Blog</span>
+        </a>
+
+        <p>Dasturchilar uchun bilim almashish platformasi.</p>
+        <small>© 2026 DevBlog. Barcha huquqlar himoyalangan.</small>
+    </div>
+</footer>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

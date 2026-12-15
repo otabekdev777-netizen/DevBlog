@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Izohni tahrirlash — DevBlog{% endblock %}
+
+{% block content %}
+
+<div class="edit-comment-container">
+
+    <h1>✏️ Izohni tahrirlash</h1>
+
+    <p>Quyidagi izohingizni o‘zgartirishingiz mumkin:</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea
+            name="content"
+            rows="6"
+            placeholder="Izohingizni yozing..."
+            required
+        >{{ comment.content }}</textarea>
+
+        <div class="edit-comment-actions">
+
+            <button type="submit">
+                💾 O‘zgarishlarni saqlash
+            </button>
+
+            <a href="{% url 'post_detail' comment.post.pk %}">
+                Bekor qilish
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

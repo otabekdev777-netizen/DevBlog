@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Profilni tahrirlash — DevBlog{% endblock %}
+
+{% block content %}
+<section class="form-container">
+
+    <div class="form-heading">
+        <span class="section-label">YOUR ACCOUNT</span>
+        <h1>Profilni tahrirlash</h1>
+        <p>O‘zingiz haqingizdagi ma’lumotlarni yangilang.</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="main-form">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="form-errors">
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="{{ form.avatar.id_for_label }}">Profil rasmi</label>
+            {{ form.avatar }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.bio.id_for_label }}">O‘zingiz haqingizda</label>
+            {{ form.bio }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.github_url.id_for_label }}">GitHub manzili</label>
+            {{ form.github_url }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.website.id_for_label }}">Shaxsiy saytingiz</label>
+            {{ form.website }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.location.id_for_label }}">Joylashuv</label>
+            {{ form.location }}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'profile' %}" class="btn btn-outline">Bekor qilish</a>
+            <button type="submit" class="btn btn-primary">O‘zgarishlarni saqlash →</button>
+        </div>
+
+    </form>
+
+</section>
+{% endblock %}

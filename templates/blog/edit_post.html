@@ -1,0 +1,36 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maqolani tahrirlash</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <h1>Maqolani tahrirlash</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Maqola sarlavhasi:</label>
+        <input
+            type="text"
+            name="title"
+            value="{{ post.title }}"
+            required
+        >
+
+        <label>Maqola matni:</label>
+        <textarea name="content" rows="10" required>{{ post.content }}</textarea>
+
+        <button type="submit">Saqlash</button>
+    </form>
+
+    <br>
+    <a href="{% url 'post_detail' post.pk %}">Orqaga qaytish</a>
+
+</body>
+</html>

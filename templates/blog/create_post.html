@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Maqola yozish — DevBlog{% endblock %}
+
+{% block content %}
+<section class="form-container">
+    <div class="form-heading">
+        <span class="section-label">SHARE YOUR KNOWLEDGE</span>
+        <h1>Yangi maqola yozish</h1>
+        <p>Bilimingizni boshqalar bilan ulashing.</p>
+    </div>
+
+    <form method="POST" class="main-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="title">Maqola sarlavhasi</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Masalan: Python dasturlash tiliga kirish"
+                maxlength="200"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="content">Maqola matni</label>
+            <textarea
+                id="content"
+                name="content"
+                rows="14"
+                placeholder="Maqolangizni shu yerga yozing..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'home' %}" class="btn btn-outlinke">Bekor qilish</a>
+            <button type="submit" class="btn btn-primary">Maqolani e'lon qilish →</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - My Blog</title>
+</head>
+<body>
+
+    <h1>My Blog Platform</h1>
+    <h2>Ro‘yxatdan o‘tish</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Ro‘yxatdan o‘tish</button>
+    </form>
+
+    <p>Hisobingiz bormi?
+        <a href="{% url 'login' %}">Tizimga kirish</a>
+    </p>
+
+    <a href="/">Bosh sahifaga qaytish</a>
+
+</body>
+</html>
